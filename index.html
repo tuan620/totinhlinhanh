@@ -267,6 +267,51 @@
     }
     .wax-seal:hover .seal-hint { opacity:1; }
 
+    /* ── CÂU GỢI ── */
+    .proposal-wrap {
+      position:relative; z-index:2;
+      text-align:center;
+      margin: clamp(14px,3vw,24px) 0 clamp(6px,1.5vw,12px);
+      padding: clamp(12px,2.5vw,20px) clamp(16px,4vw,30px);
+    }
+    .proposal-wrap::before, .proposal-wrap::after {
+      content:''; position:absolute; left:10%; right:10%; height:1px;
+      background:linear-gradient(90deg,transparent,rgba(192,57,43,.35),transparent);
+    }
+    .proposal-wrap::before { top:0; }
+    .proposal-wrap::after  { bottom:0; }
+    .proposal-text {
+      font-family:'Dancing Script',cursive;
+      font-size:clamp(1rem,4.5vw,1.45rem);
+      color:#7b2d00; line-height:1.7;
+      opacity:0; transform:translateY(10px);
+      transition: opacity .8s ease, transform .8s ease;
+    }
+    .proposal-text.show { opacity:1; transform:translateY(0); }
+    .proposal-text em {
+      color:#c0392b;
+      font-style:italic;
+    }
+    .proposal-question {
+      display:inline-block;
+      margin-top:clamp(6px,1.5vw,10px);
+      font-family:'Dancing Script',cursive;
+      font-size:clamp(1.15rem,5vw,1.7rem);
+      font-weight:700; color:#c0392b;
+      text-shadow:0 0 14px rgba(192,57,43,.3);
+      opacity:0; transform:scale(.85);
+      transition: opacity .7s ease .3s, transform .7s cubic-bezier(.22,1,.36,1) .3s;
+    }
+    .proposal-question.show { opacity:1; transform:scale(1); }
+    .proposal-question span {
+      display:inline-block;
+      animation:qPulse 2s ease-in-out infinite;
+    }
+    @keyframes qPulse {
+      0%,100%{ text-shadow:0 0 14px rgba(192,57,43,.3); }
+      50%    { text-shadow:0 0 26px rgba(192,57,43,.7); }
+    }
+
     /* ── MÀN ĐÓNG THƯ ── */
     #closeOverlay {
       position:fixed; inset:0; z-index:1000;
@@ -401,6 +446,17 @@
         <div class="letter-signature">Người đã yêu em ♡</div>
       </div>
 
+      <!-- Câu gợi làm người yêu -->
+      <div class="proposal-wrap">
+        <div class="proposal-text" id="proposalText">
+          Toi biết đây là điều táo bạo — nhưng toi không muốn mình phải tiếc.<br>
+          <em>Nếu em cũng thấy tim mình rung một chút khi đọc những dòng này…</em>
+        </div>
+        <div class="proposal-question" id="proposalQ">
+          <span>Em có muốn làm người yêu toi không? ♡</span>
+        </div>
+      </div>
+
       <div class="wax-seal" id="closeBtn" title="Đóng bức thư">
         <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
           <circle cx="50" cy="50" r="46" fill="#7b0000" stroke="#a00000" stroke-width="2"/>
@@ -529,6 +585,14 @@ setTimeout(()=>{
   setInterval(()=>spawnHeart('top'),    500);
   setInterval(()=>spawnHeart('bottom'), 400);
 },2800);
+
+// ── CÂU GỢI LÀM NGƯỜI YÊU ──
+setTimeout(() => {
+  const pt = document.getElementById('proposalText');
+  const pq = document.getElementById('proposalQ');
+  if (pt) pt.classList.add('show');
+  setTimeout(() => { if (pq) pq.classList.add('show'); }, 600);
+}, 6200); // sau khi confession đã pulse xong
 
 // ── ĐÓNG / MỞ THƯ ──
 const closeBtn     = document.getElementById('closeBtn');
